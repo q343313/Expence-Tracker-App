@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "745235391372",
+    "project_id": "expencetrackerapp-59baa",
+    "storage_bucket": "expencetrackerapp-59baa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:745235391372:android:371ef843f4447e7ee3eca9",
+        "android_client_info": {
+          "package_name": "com.example.expence_tracker_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "745235391372-c9vb9tmhencb4c3ike10kbdgoueqbttt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCo7W9j76KgazaNiCtBulUwoD1Qpmu2jp4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "745235391372-c9vb9tmhencb4c3ike10kbdgoueqbttt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
