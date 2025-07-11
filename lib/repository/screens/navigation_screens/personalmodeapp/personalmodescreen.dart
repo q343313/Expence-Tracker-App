@@ -122,6 +122,7 @@ TextEditingController searchcontroller  =TextEditingController();
 
             UiHelpers.Customtextfield(hinttext: "Search",
                 controller: searchcontroller,
+                width: 380,
                 context: context,
                 preffixicon: Icon(CupertinoIcons.search),
                 textinputtype: TextInputType.text
@@ -363,6 +364,7 @@ TextEditingController searchcontroller  =TextEditingController();
                       titlecontroller.clear();
                       descriptioncontroller.clear();
                       persentcontroller.clear();
+                      context.read<ImageBloc>().add(DeleteImage());
                     }
                   },
                   child:BlocBuilder<PersonalMoodBloc, PersonalMoodStates>(
@@ -376,7 +378,6 @@ TextEditingController searchcontroller  =TextEditingController();
                               }
                               else{
                                 context.read<PersonalMoodBloc>().add(AddDataInHive());
-                                context.read<ImageBloc>().add(DeleteImage());
 
 
                               }
@@ -788,7 +789,7 @@ class CustomMoodCard extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-          horizontal: AppSizes.p16, vertical: AppSizes.p8),
+          horizontal: 20, vertical: AppSizes.p8),
       child: InkWell(
         onLongPress: longpress,
         onTap: ontap,

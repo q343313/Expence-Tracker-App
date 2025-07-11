@@ -45,7 +45,7 @@ void main()async{
     options: DefaultFirebaseOptions.currentPlatform
   );
 
-  runApp(DevicePreview(builder:(context)=> MyApp()));
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget{
@@ -61,6 +61,7 @@ class MyApp extends StatelessWidget{
    ],
        child: BlocBuilder<ThemeCubit,ThemeStates>(builder: (context,state){
          return MaterialApp(
+           debugShowCheckedModeBanner: false,
            theme: state is LightThemeState?AppThemes.lightthememode: AppThemes.darkthememode,
            title: "Expense Tracker App",
            home: Splashscreens(),
