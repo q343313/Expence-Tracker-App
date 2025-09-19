@@ -1,4 +1,5 @@
 
+import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:expence_tracker_app/bloc/authbloc/signupbloc/signupbloc.dart';
 import 'package:expence_tracker_app/bloc/authbloc/signupbloc/signupevent.dart';
 import 'package:expence_tracker_app/bloc/themebloc/themecubits.dart';
@@ -13,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
+
+import '../../../../notification/shownotifications.dart';
 
 class Settingscreens extends StatefulWidget {
   const Settingscreens({super.key});
@@ -31,6 +34,28 @@ class _SettingscreensState extends State<Settingscreens> {
             fontfamily: "bold",
             context: context),
         centerTitle: true,
+        actions: [
+          IconButton(onPressed: ()async{
+            await showNotification(
+              title: "Good Morning",
+              body: "Write Your All Days Expence in app",
+              payload: {
+                "navigate":"true"
+              },
+                actionbutton: [
+                  NotificationActionButton(
+                      key: "second",
+                      label: "second Page",
+                      actionType: ActionType.SilentAction,
+                      color: Colors.deepPurple
+                  ),
+                ]
+              // notificationlayout: NotificationLayout.MediaPlayer
+              // notificationlayout: NotificationLayout.BigPicture,
+              // bigpicture: "https://e7.pngegg.com/pngimages/1016/325/png-clipart-recycle-bin-recycle-bin-thumbnail.png"
+            );
+          }, icon: Icon(Icons.notification_add))
+        ],
       ),
       body: Center(
         child: ListView(

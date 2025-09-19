@@ -71,6 +71,9 @@ class _HomescreensState extends State<Homescreens> {
                     controller: searchcontroller,
                     width: 386,
                     context: context,
+                    func: (value){
+                 setState(() {});
+                    },
                     preffixicon: Icon(CupertinoIcons.search),
                     textinputtype: TextInputType.text),
               const SizedBox(height: 20),
@@ -141,6 +144,66 @@ class _HomescreensState extends State<Homescreens> {
                                   ...items.map((item) {
                                     return BlocBuilder<EditUserBloc, EditUserStates>(
                                       builder: (context, state) {
+                                        String name = item.title;
+                                        if(searchcontroller.text == null || searchcontroller.text == ""){
+                                          return CustomNewListtile(
+                                            path: item.image.toString(),
+                                            title: item.title.toString(),
+                                            subtitle: item.description,
+                                            price: item.price.toString(),
+                                            callback: () {
+                                              context.read<DataBloc>().add(AddData(data: item));
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          Detaildailydata()));
+                                            },
+                                            editcallback: () {
+                                              context.read<EditUserBloc>().add(GetUserData(user: item));
+                                              context.read<EditUserBloc>().add(EditDateTime(dateTime: item.dateTime));
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) => Editdailyscreens(user: item),
+                                                ),
+                                              );
+                                            },
+                                            deletecallback: () {
+                                              deleteuser(item);
+                                            },
+                                          );
+                                        }else if(name.toLowerCase().contains(searchcontroller.text)){
+                                          return CustomNewListtile(
+                                            path: item.image.toString(),
+                                            title: item.title.toString(),
+                                            subtitle: item.description,
+                                            price: item.price.toString(),
+                                            callback: () {
+                                              context.read<DataBloc>().add(AddData(data: item));
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          Detaildailydata()));
+                                            },
+                                            editcallback: () {
+                                              context.read<EditUserBloc>().add(GetUserData(user: item));
+                                              context.read<EditUserBloc>().add(EditDateTime(dateTime: item.dateTime));
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) => Editdailyscreens(user: item),
+                                                ),
+                                              );
+                                            },
+                                            deletecallback: () {
+                                              deleteuser(item);
+                                            },
+                                          );
+                                        }else{
+                                          return Container();
+                                        }
                                         return CustomNewListtile(
                                           path: item.image.toString(),
                                           title: item.title.toString(),

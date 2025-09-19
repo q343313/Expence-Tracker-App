@@ -26,8 +26,8 @@ class _SplashscreensState extends State<Splashscreens>with TickerProviderStateMi
     // TODO: implement initState
     super.initState();
     _circlecontroller = AnimationController(vsync: this,duration: Duration(seconds: 3))..repeat();
-    _controller = AnimationController(vsync: this,duration: Duration(seconds: 8));
-    _animation  =Tween(begin: 0.0,end: 300.0).animate(_controller);
+    _controller = AnimationController(vsync: this,duration: Duration(seconds: 4));
+    _animation  =Tween(begin: 0.0,end: 400.0).animate(_controller);
     
     _controller.addListener((){
       setState(() {
@@ -41,7 +41,7 @@ class _SplashscreensState extends State<Splashscreens>with TickerProviderStateMi
   Timer?screentimer;
   
   change_screen(){
-    screentimer  =Timer.periodic(Duration(seconds: 8),(_)=>
+    screentimer  =Timer.periodic(Duration(seconds: 5),(_)=>
    Boxes.getprofiledata().isEmpty?
        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>SignupScreen()))
    :Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Navigationsscreens()))
@@ -60,6 +60,7 @@ class _SplashscreensState extends State<Splashscreens>with TickerProviderStateMi
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.blue.shade300,
      body: Center(
        child: Column(
          mainAxisAlignment: MainAxisAlignment.center,
@@ -70,18 +71,21 @@ class _SplashscreensState extends State<Splashscreens>with TickerProviderStateMi
              child: child,);
                },
            child: Container(
-             child: UiHelpers.Customimage(img: "logo3.png",width: _animation.value,height: _animation.value),
+             child: UiHelpers.Customimage(img: "mood2.png",width: _animation.value,height: _animation.value),
            ),
            ),
            SizedBox(height: 10,),
-
-           UiHelpers.Customtext(text: "Expense Tracker App",
-               fontsize: 20,
-               fontfamily: "bold",
-               context: context)
          ],
        ),
+
      ),
+      floatingActionButton: Text("Mood Expense Tracker",
+      style: TextStyle(
+        fontSize: 25,
+        fontFamily: "bold",
+        color: Colors.red
+      ),),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

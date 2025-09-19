@@ -1,6 +1,7 @@
 
 
 
+import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:expence_tracker_app/bloc/authbloc/signupbloc/signupbloc.dart';
 import 'package:expence_tracker_app/bloc/databloc/databloc.dart';
@@ -24,6 +25,7 @@ import 'package:path_provider/path_provider.dart';
 import 'models/hivemodel/dailydata/dailydata.dart';
 import 'models/hivemodel/personalmood/personalmood.dart';
 import 'models/hivemodel/profilemodels.dart';
+import 'notification/shownotifications.dart';
 
 void main()async{
 
@@ -45,10 +47,34 @@ void main()async{
     options: DefaultFirebaseOptions.currentPlatform
   );
 
+  await initializeNotification();
+  // await AndroidAlarmManager.initialize();
+
   runApp(MyApp());
+
+  // await AndroidAlarmManager.periodic(
+  // Duration(hours: 24),
+  //   1001,
+  //   showMorningNotification,
+  //   startAt: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, 21),
+  //   exact: true,
+  //   wakeup: true,
+  //   rescheduleOnReboot: true,
+  // );
+  //
+  // await AndroidAlarmManager.periodic(
+  //     Duration(hours: 24),
+  //     1002,
+  //     showNightNotification,
+  //   startAt: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, 8),
+  //   wakeup: true,
+  //   exact: true,
+  //   rescheduleOnReboot: true,
+  // );
 }
 
 class MyApp extends StatelessWidget{
+  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
   @override
   Widget build(BuildContext context) {
    return MultiBlocProvider(providers: [

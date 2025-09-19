@@ -124,6 +124,9 @@ TextEditingController searchcontroller  =TextEditingController();
                 controller: searchcontroller,
                 width: 380,
                 context: context,
+                func: (value){
+              setState(() {});
+                },
                 preffixicon: Icon(CupertinoIcons.search),
                 textinputtype: TextInputType.text
             ),
@@ -157,30 +160,60 @@ TextEditingController searchcontroller  =TextEditingController();
                         itemBuilder: (context,index){
                           final user  = data[index];
                           final isSelected = personalMoodBloc.personalMood?.key == user.key;
-                          return BlocBuilder<PersonalMoodBloc, PersonalMoodStates>(
-                            builder: (context, state) {
-                              return CustomMoodCard(
-                              datetime:"${user.dateTime.day}/${user.dateTime.month}/${user.dateTime.year}",
-                            imagepath: user.image,
-                            title: user.title,
-                            subtitle: user.categry,
-                            percent: user.percent,
-                            ontap: (){
+                          final name = user.title;
+                          if(searchcontroller.text == null || searchcontroller.text == ""){
+                            return BlocBuilder<PersonalMoodBloc, PersonalMoodStates>(
+                              builder: (context, state) {
+                                return CustomMoodCard(
+                                  datetime:"${user.dateTime.day}/${user.dateTime.month}/${user.dateTime.year}",
+                                  imagepath: user.image,
+                                  title: user.title,
+                                  subtitle: user.categry,
+                                  percent: user.percent,
+                                  ontap: (){
 
-                                context.read<PersonalMoodBloc>().add(HideVisibility());
-                                context.read<DataBloc>().add(AddMoodData(personalMood: user));
-                                Navigator.push(context, MaterialPageRoute(builder: (context)=>Mooddetailscreens()));
+                                    context.read<PersonalMoodBloc>().add(HideVisibility());
+                                    context.read<DataBloc>().add(AddMoodData(personalMood: user));
+                                    Navigator.push(context, MaterialPageRoute(builder: (context)=>Mooddetailscreens()));
 
-                            },
-                            longpress: (){
-                                context.read<Editpersonbloc>().add(EditAddDayDetail(personalMood: user));
-                              context.read<PersonalMoodBloc>().add(AddDayDetail(personalMood: user));
-                                context.read<PersonalMoodBloc>().add(ShowVisibility());
+                                  },
+                                  longpress: (){
+                                    context.read<Editpersonbloc>().add(EditAddDayDetail(personalMood: user));
+                                    context.read<PersonalMoodBloc>().add(AddDayDetail(personalMood: user));
+                                    context.read<PersonalMoodBloc>().add(ShowVisibility());
 
-                            },isSelected: isSelected,
-                          );
-  },
-);
+                                  },isSelected: isSelected,
+                                );
+                              },
+                            );
+                          }else if(name.toLowerCase().toString().contains(searchcontroller.text)){
+                            return BlocBuilder<PersonalMoodBloc, PersonalMoodStates>(
+                              builder: (context, state) {
+                                return CustomMoodCard(
+                                  datetime:"${user.dateTime.day}/${user.dateTime.month}/${user.dateTime.year}",
+                                  imagepath: user.image,
+                                  title: user.title,
+                                  subtitle: user.categry,
+                                  percent: user.percent,
+                                  ontap: (){
+
+                                    context.read<PersonalMoodBloc>().add(HideVisibility());
+                                    context.read<DataBloc>().add(AddMoodData(personalMood: user));
+                                    Navigator.push(context, MaterialPageRoute(builder: (context)=>Mooddetailscreens()));
+
+                                  },
+                                  longpress: (){
+                                    context.read<Editpersonbloc>().add(EditAddDayDetail(personalMood: user));
+                                    context.read<PersonalMoodBloc>().add(AddDayDetail(personalMood: user));
+                                    context.read<PersonalMoodBloc>().add(ShowVisibility());
+
+                                  },isSelected: isSelected,
+                                );
+                              },
+                            );
+                          }else {
+                           return Center();
+                          }
                         },);
                     }
 
@@ -672,79 +705,7 @@ class CustomCategry extends StatelessWidget {
   }
 }
 
-// class CustomMoodcard extends StatelessWidget {
-//    CustomMoodcard({super.key,
-//      required this.datetime,
-//      required this.imagepath,
-//      required this.title,
-//      required this.subtitle,
-//      required this.percent,
-//      required this.ontap,
-//      required this.longpress
-//    });
-//
-//   String datetime;
-//   String imagepath;
-//   String title;
-//   String subtitle;
-//   String percent;
-// VoidCallback ontap;
-// VoidCallback longpress;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Padding(
-//       padding: const EdgeInsets.symmetric(horizontal: 18.0),
-//       child: InkWell(
-//         onLongPress: (){longpress();},
-//         onTap: (){ontap();},
-//         child: Card(
-//           elevation: 10,
-//           color: Theme.of(context).brightness == Brightness.dark
-//           ? Colors.blue.shade100
-//           : Colors.blue.shade50,
-//           child: Column(
-//             children: [
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//                 children: [
-//                    CustomDateCard(
-//                       child: Padding(padding: EdgeInsets.all(8),
-//                   child: UiHelpers.Customtext(text: datetime,
-//                       fontsize: 20,
-//                       fontfamily: "bold",
-//                       context: context),)),
-//
-//                 ],
-//               ),
-//               SizedBox(height: 20,),
-//
-//               ListTile(
-//
-//
-//                 leading: CircleAvatar(
-//                   backgroundImage: FileImage(File(imagepath)),
-//                 ),
-//                 title: UiHelpers.Customtext(text: title,
-//                     fontsize: 20,
-//                     fontfamily: "bold",
-//                     context: context),
-//                 subtitle: UiHelpers.Customtext(text: subtitle,
-//                     fontsize: 12,
-//                     fontfamily: "bold",
-//                     context: context),
-//                 trailing: UiHelpers.Customtext(text:"${percent}%",
-//                     fontsize: 12,
-//                     fontfamily: "bold",
-//                     context: context),
-//               )
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
+
 
 
 class CustomMoodCard extends StatelessWidget {
